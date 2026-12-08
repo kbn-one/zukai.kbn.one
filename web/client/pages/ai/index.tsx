@@ -84,6 +84,11 @@ export default function AiIndex(_handle: Handle) {
             </strong>から、だれかの話がほかの人にまざることはない。
           </li>
           <li>
+            新しいことは、<strong>
+              ハーネスがネットで調べて
+            </strong>台本に入れている。モデルは作られた日のまま。
+          </li>
+          <li>
             ローカルLLMなら、この全部が<strong>
               自分のパソコンの中
             </strong>だけで動く。

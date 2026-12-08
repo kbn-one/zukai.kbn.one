@@ -11,8 +11,14 @@ import { css, type Handle, type RemixNode } from "@remix-run/component";
 import { art, color, font, radius } from "../tokens.ts";
 import { Icon, type IconName } from "./icons.tsx";
 
-/** The kinds of thing in a picture of an AI service. */
-export type Role = "user" | "harness" | "memory" | "engine" | "model";
+/** The kinds of thing in a picture of an AI service, and the internet its tools reach. */
+export type Role =
+  | "user"
+  | "harness"
+  | "memory"
+  | "engine"
+  | "model"
+  | "web";
 
 /** Each role's icon and the name it goes by. */
 export const roleInfo: Record<Role, { icon: IconName; name: string }> = {
@@ -21,6 +27,7 @@ export const roleInfo: Record<Role, { icon: IconName; name: string }> = {
   memory: { icon: "database", name: "メモリ" },
   engine: { icon: "chip", name: "推論エンジン" },
   model: { icon: "layers", name: "モデル" },
+  web: { icon: "globe", name: "インターネット" },
 };
 
 /**
@@ -72,7 +79,7 @@ export function Party(
 export function Chip(
   handle: Handle<{
     children: RemixNode;
-    tone?: "plain" | "memory" | "answer" | "rule";
+    tone?: "plain" | "memory" | "answer" | "rule" | "found";
     /** Animate it in — for a chip that just arrived. */
     fresh?: boolean;
   }>,
@@ -141,6 +148,11 @@ const roleStyles: Record<Role, ReturnType<typeof css>> = {
   }),
   engine: css({ background: art.softBlue, borderColor: color.accent }),
   model: css({ background: color.surface, borderColor: art.gold }),
+  web: css({
+    background: color.surface,
+    borderColor: color.line,
+    borderStyle: "dashed",
+  }),
 };
 
 const activeStyle = css({
@@ -194,6 +206,7 @@ const chipTones = {
   memory: css({ borderColor: art.warm, background: art.goldSoft }),
   answer: css({ borderColor: color.accent, color: color.accent }),
   rule: css({ borderColor: art.ok, background: art.softGreen }),
+  found: css({ borderColor: color.accent, background: art.softBlue }),
 } as const;
 
 const freshStyle = css({ animation: "pop-in 300ms ease-out" });

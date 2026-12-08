@@ -162,6 +162,21 @@ Deno.test({
 
 Deno.test({
   ...options,
+  name: "lightpanda: /ai/search ではハーネスが検索して、指紋は変わらない",
+  async fn() {
+    await withPage(async (page, origin) => {
+      await open(page, `${origin}/ai/search`);
+      for (let i = 0; i < 5; i++) await clickButton(page, "すすむ");
+      await page.waitForFunction(
+        shows(["調べた結果：", "また検索からやり直す", "7f3a…c91e"]),
+        { timeout: 5_000 },
+      );
+    });
+  },
+});
+
+Deno.test({
+  ...options,
   name: "lightpanda: /ai/readonly で Bさんに Aさんの話はもれない",
   async fn() {
     await withPage(async (page, origin) => {
