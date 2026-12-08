@@ -46,7 +46,7 @@ export const series: readonly Series[] = [
     key: "ai",
     title: "図解AI",
     lead:
-      "チャットAIの中身は、モデル・推論エンジン・ハーネスの3つ。たくさんの人と同時に話せるのに、話がまざらないのはなぜ？ ローカルLLMとのちがいは？",
+      "チャットAIの中身は、モデル・推論エンジン・ハーネスの3つ。たくさんの人と同時に話せるのに、話がまざらないのはなぜ？ ネットで調べられるのは？ ローカルLLMとのちがいは？",
     icon: "layers",
     index: routes.ai.index,
     chapters: [
@@ -89,6 +89,14 @@ export const series: readonly Series[] = [
         lead:
           "使っている間、モデルの中身は1つも変わりません。だからあなたの話が、モデルを通ってほかの人にもれることはありません。",
         icon: "lock",
+      },
+      {
+        route: routes.ai.search,
+        short: "ネット検索",
+        title: "新しいことは、ハーネスがネットで調べている",
+        lead:
+          "モデルの知識は、作られた時点で止まっています。今日の天気や最新のニュースに答えられるのは、ハーネスが検索して、その結果を台本に入れているから。",
+        icon: "search",
       },
       {
         route: routes.ai.local,

@@ -23,6 +23,7 @@ export const routes = route(base, {
     together: get("/together"),
     memory: get("/memory"),
     readonly: get("/readonly"),
+    search: get("/search"),
     local: get("/local"),
   }),
   myna: route("myna", {

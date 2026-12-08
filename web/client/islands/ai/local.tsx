@@ -1,5 +1,5 @@
 /**
- * 図解AI chapter 6: where the three parts live.
+ * 図解AI chapter 7: where the three parts live.
  *
  * The same three parts, placed three ways: everything in the data center (a chat service in the
  * browser), the harness on your computer and the model in the data center (an agent like Claude
